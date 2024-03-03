@@ -1,5 +1,5 @@
 <?php
-$urlServer = "http://hospitaldev.test";
+$urlServer = "http://localhost/hospital";
 
 // URLs App
 $urlIndex = $urlServer;
@@ -26,7 +26,7 @@ $userController = "$urlServer/app/Controllers/user";
 $sessionController = "$urlServer/app/Controllers/session";
 $contactController = "$urlServer/app/Controllers/contact";
 
-//URLs image
+// URLs image
 // =========== LOGOS ===========
 $imgHospitalApp = "$urlServer/public/img/hospital-app.png";
 $imgEdit = "$urlServer/public/img/edit.svg";

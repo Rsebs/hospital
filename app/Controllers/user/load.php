@@ -5,16 +5,16 @@ session_start();
 
 $table = 'users';
 $columns = [
-	'id',
-	'user_name',
-	'create_date',
-	'edit_date',
-	'last_login'
+  'id',
+  'user_name',
+  'create_date',
+  'edit_date',
+  'last_login'
 ];
 $columnsWhere = [
-	'id',
-	'user_name',
-	'create_date'
+  'id',
+  'user_name',
+  'create_date'
 ];
 
 $filter = isset($_POST['filter']) ? $_POST['filter'] : null;
@@ -22,14 +22,14 @@ $filter = isset($_POST['filter']) ? $_POST['filter'] : null;
 // Where
 $where = '';
 if ($filter !== null) {
-	$where = 'WHERE (';
+  $where = 'WHERE (';
 
-	for ($i = 0; $i < count($columnsWhere); $i++) {
-		$where .= $columnsWhere[$i] . " LIKE '%$filter%' OR ";
-	}
+  for ($i = 0; $i < count($columnsWhere); $i++) {
+    $where .= $columnsWhere[$i] . " LIKE '%$filter%' OR ";
+  }
 
-	$where = substr_replace($where, '', -3);
-	$where .= ')';
+  $where = substr_replace($where, '', -3);
+  $where .= ')';
 }
 
 // Limit
@@ -37,10 +37,10 @@ $limit = isset($_POST['registers']) ? $_POST['registers'] : 10;
 $page = isset($_POST['page']) ? $_POST['page'] : 0;
 
 if (!$page) {
-	$start = 0;
-	$page = 1;
+  $start = 0;
+  $page = 1;
 } else {
-	$start = ($page - 1) * $limit;
+  $start = ($page - 1) * $limit;
 }
 
 $sLimit = "LIMIT $start, $limit";
@@ -68,11 +68,11 @@ $output['data'] = '';
 $output['pagination'] = '';
 
 if ($result->rowCount() > 0) {
-	foreach ($result as $r) {
-		if ($r['id'] == $_SESSION['id']) {
-			$are_u_sure = '<p class="text-danger fw-bold fs-4">¡¿Vas a eliminar tu usuario?!</p>';
-		}
-		$output['data'] .= '
+  foreach ($result as $r) {
+    if ($r['id'] == $_SESSION['id']) {
+      $are_u_sure = '<p class="text-danger fw-bold fs-4">¡¿Vas a eliminar tu usuario?!</p>';
+    }
+    $output['data'] .= '
 		<tr>
 			<td>' . $r['id'] . '</td>
 			<td>' . $r['user_name'] . '</td>
@@ -121,10 +121,10 @@ if ($result->rowCount() > 0) {
 									<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 								</div>
 								<div class="modal-body">';
-									if ($r['id'] == $_SESSION['id']) {
-										$output['data'] .= $are_u_sure;
-									}
-									$output['data'] .= '<p>¿Estás seguro que quieres eliminar el siguiente registro?</p>
+    if ($r['id'] == $_SESSION['id']) {
+      $output['data'] .= $are_u_sure;
+    }
+    $output['data'] .= '<p>¿Estás seguro que quieres eliminar el siguiente registro?</p>
 									<p><strong>Nombre de usuario: </strong>' . $r['user_name'] . '</p>
 									<p><strong>Fecha creado: </strong>' . $r['create_date'] . '</p>
 									<p><strong>Último inicio de Sesión: </strong>' . $r['last_login'] . '</p>
@@ -142,9 +142,9 @@ if ($result->rowCount() > 0) {
 				</div> <!-- Delete -->
 			</td>
 		</tr>';
-	}
+  }
 } else {
-	$output['data'] .= '
+  $output['data'] .= '
 	<tr>
 		<td class="text-center" colspan="6">No hay resultados</td>
 	</tr>
@@ -152,31 +152,31 @@ if ($result->rowCount() > 0) {
 }
 
 if ($output['total_registers'] > 0) {
-	$total_pages = ceil($output['total_registers'] / $limit);
-	$output['pagination'] .= '<nav>';
-	$output['pagination'] .= '<ul class="pagination justify-content-end">';
+  $total_pages = ceil($output['total_registers'] / $limit);
+  $output['pagination'] .= '<nav>';
+  $output['pagination'] .= '<ul class="pagination justify-content-end">';
 
-	$first_number = 1;
+  $first_number = 1;
 
-	if (($page - 4) > 1) {
-		$first_number = $page - 4;
-	}
+  if (($page - 4) > 1) {
+    $first_number = $page - 4;
+  }
 
-	$last_number = $first_number + 9;
-	if ($last_number > $total_pages) {
-		$last_number = $total_pages;
-	}
+  $last_number = $first_number + 9;
+  if ($last_number > $total_pages) {
+    $last_number = $total_pages;
+  }
 
-	for ($i = $first_number; $i <= $last_number; $i++) {
-		if ($page == $i) {
-			$output['pagination'] .= '<li class="page-item active"><button class="page-link">' . $i . '</button></li>';
-		} else {
-			$output['pagination'] .= '<li class="page-item"><button class="page-link" onclick="getData(' . $i . ')">' . $i . '</button></li>';
-		}
-	}
+  for ($i = $first_number; $i <= $last_number; $i++) {
+    if ($page == $i) {
+      $output['pagination'] .= '<li class="page-item active"><button class="page-link">' . $i . '</button></li>';
+    } else {
+      $output['pagination'] .= '<li class="page-item"><button class="page-link" onclick="getData(' . $i . ')">' . $i . '</button></li>';
+    }
+  }
 
-	$output['pagination'] .= '</ul>';
-	$output['pagination'] .= '</nav>';
+  $output['pagination'] .= '</ul>';
+  $output['pagination'] .= '</nav>';
 }
 
 echo json_encode($output, JSON_UNESCAPED_UNICODE);

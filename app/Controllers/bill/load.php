@@ -69,18 +69,19 @@ if (!$page) {
 $sLimit = "LIMIT $start, $limit";
 
 // Consulta principal, get. HTML
-$sql = 
-"SELECT SQL_CALC_FOUND_ROWS " . implode(",", $columns) . " 
-FROM $table 
-INNER JOIN 
-		patients pat ON pat.id = b.pat_id
-	INNER JOIN 
-		personals per ON per.id = b.per_id
-	INNER JOIN 
-		medicines m ON m.id = b.medicine_id
-$where 
-ORDER BY b.create_date DESC 
-$sLimit";
+$sql =
+	"SELECT SQL_CALC_FOUND_ROWS " . implode(",", $columns) . "
+	FROM $table
+	INNER JOIN
+			patients pat ON pat.id = b.pat_id
+		INNER JOIN
+			personals per ON per.id = b.per_id
+		INNER JOIN
+			medicines m ON m.id = b.medicine_id
+	$where
+	ORDER BY b.create_date DESC
+	$sLimit";
+
 $result = $connection->query($sql);
 
 // Consulta para total de registros filtrados
@@ -107,9 +108,9 @@ if ($result->rowCount() > 0) {
 		<tr>
 			<td>' . $r['bill_id'] . '</td>
 			<td> (' . $r['pat_document'] . ') ' . $r['pat_first_name'] . ' ' . $r['pat_second_name'] . ' ' .
-				$r['pat_first_last_name'] . ' ' . $r['pat_second_last_name'] . '</td>
+			$r['pat_first_last_name'] . ' ' . $r['pat_second_last_name'] . '</td>
 			<td> (' . $r['per_document'] . ') ' . $r['per_first_name'] . ' ' . $r['per_second_name'] . ' ' .
-				$r['per_first_last_name'] . ' ' . $r['per_second_last_name'] . '</td>
+			$r['per_first_last_name'] . ' ' . $r['per_second_last_name'] . '</td>
 			<td>' . $r['medicine_name'] . ' (' . $r['bill_amount'] . ')</td>
 			<td>' . $r['bill_create_date'] . '</td>
 			<td class="d-flex flex-sm-column flex-lg-row gap-2">
@@ -133,15 +134,15 @@ if ($result->rowCount() > 0) {
 											</legend>
 											<div class="row align-items-center">
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Nombres:</p>
-												<p class="mb-4 col-8 col-lg"> '. $r['pat_first_name'] . ' ' . $r['pat_second_name'] . ' ' . $r['pat_first_last_name'] . ' ' . $r['pat_second_last_name'] . '</p>
+												<p class="mb-4 col-8 col-lg"> ' . $r['pat_first_name'] . ' ' . $r['pat_second_name'] . ' ' . $r['pat_first_last_name'] . ' ' . $r['pat_second_last_name'] . '</p>
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Documento:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['pat_document'] . '</p>
+												<p class="mb-4 col-8 col-lg">' . $r['pat_document'] . '</p>
 											</div>
 											<div class="row align-items-center">
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Email:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['pat_email']. '</p>
+												<p class="mb-4 col-8 col-lg">' . $r['pat_email'] . '</p>
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Número de Teléfono:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['pat_contact_number'] .'</p>
+												<p class="mb-4 col-8 col-lg">' . $r['pat_contact_number'] . '</p>
 											</div>
 										</fieldset>
 										<fieldset class="mb-4 px-4 py-2">
@@ -150,15 +151,15 @@ if ($result->rowCount() > 0) {
 											</legend>
 											<div class="row align-items-center">
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Nombres:</p>
-												<p class="mb-4 col-8 col-lg"> '. $r['per_first_name'] . ' ' . $r['per_second_name'] . ' ' . $r['per_first_last_name'] . ' ' . $r['per_second_last_name'] .'</p>
+												<p class="mb-4 col-8 col-lg"> ' . $r['per_first_name'] . ' ' . $r['per_second_name'] . ' ' . $r['per_first_last_name'] . ' ' . $r['per_second_last_name'] . '</p>
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Documento:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['per_document'] .'</p>
+												<p class="mb-4 col-8 col-lg">' . $r['per_document'] . '</p>
 											</div>
 											<div class="row align-items-center">
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Email:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['per_email'] .'</p>
+												<p class="mb-4 col-8 col-lg">' . $r['per_email'] . '</p>
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Número de Teléfono:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['per_contact_number'] .'</p>
+												<p class="mb-4 col-8 col-lg">' . $r['per_contact_number'] . '</p>
 											</div>
 										</fieldset>
 										<fieldset class="mb-4 px-4 pt-2 pb-4">
@@ -167,13 +168,13 @@ if ($result->rowCount() > 0) {
 											</legend>
 											<div class="row align-items-center">
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Medicina Recetada:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['medicine_name'] .'</p>
+												<p class="mb-4 col-8 col-lg">' . $r['medicine_name'] . '</p>
 												<p class="mb-4 col-4 col-lg-2 fw-bold">Cantidad:</p>
-												<p class="mb-4 col-8 col-lg">'. $r['bill_amount'] .'</p>
+												<p class="mb-4 col-8 col-lg">' . $r['bill_amount'] . '</p>
 											</div>
-											<p class="mb-4"><strong>Fecha remitido: </strong>'. $r['bill_create_date'] .'</p>
+											<p class="mb-4"><strong>Fecha remitido: </strong>' . $r['bill_create_date'] . '</p>
 											<div class="form-floating">
-												<textarea class="form-control" placeholder="Leave a comment here" id="bill_description" name="bill_description" style="height: 200px" readonly>'. $r['bill_description'] .'</textarea>
+												<textarea class="form-control" placeholder="Leave a comment here" id="bill_description" name="bill_description" style="height: 200px" readonly>' . $r['bill_description'] . '</textarea>
 												<label for="bill_description">Descripción de la Receta</label>
 											</div>
 										</fieldset>

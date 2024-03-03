@@ -4,29 +4,29 @@ include '../../../includes/urls.php';
 
 $table = 'patients';
 $columns = [
-	'p.id',
-	'document',
-	'first_name',
-	'second_name',
-	'first_last_name',
-	'second_last_name',
-	'gender_id',
-	'email',
-	'contact_number',
-	'g.name',
-	'p.create_date',
-	'p.edit_date'
+  'p.id',
+  'document',
+  'first_name',
+  'second_name',
+  'first_last_name',
+  'second_last_name',
+  'gender_id',
+  'email',
+  'contact_number',
+  'g.name',
+  'p.create_date',
+  'p.edit_date'
 ];
 $columnsWhere = [
-	'document',
-	'first_name',
-	'second_name',
-	'first_last_name',
-	'second_last_name',
-	'email',
-	'contact_number',
-	'g.name',
-	'p.create_date'
+  'document',
+  'first_name',
+  'second_name',
+  'first_last_name',
+  'second_last_name',
+  'email',
+  'contact_number',
+  'g.name',
+  'p.create_date'
 ];
 
 $filter = isset($_POST['filter']) ? $_POST['filter'] : null;
@@ -34,14 +34,14 @@ $filter = isset($_POST['filter']) ? $_POST['filter'] : null;
 // Where
 $where = '';
 if ($filter !== null) {
-	$where = 'WHERE (';
+  $where = 'WHERE (';
 
-	for ($i = 0; $i < count($columnsWhere); $i++) {
-		$where .= $columnsWhere[$i] . " LIKE '%$filter%' OR ";
-	}
+  for ($i = 0; $i < count($columnsWhere); $i++) {
+    $where .= $columnsWhere[$i] . " LIKE '%$filter%' OR ";
+  }
 
-	$where = substr_replace($where, '', -3);
-	$where .= ')';
+  $where = substr_replace($where, '', -3);
+  $where .= ')';
 }
 
 // Limit
@@ -49,10 +49,10 @@ $limit = isset($_POST['registers']) ? $_POST['registers'] : 10;
 $page = isset($_POST['page']) ? $_POST['page'] : 0;
 
 if (!$page) {
-	$start = 0;
-	$page = 1;
+  $start = 0;
+  $page = 1;
 } else {
-	$start = ($page - 1) * $limit;
+  $start = ($page - 1) * $limit;
 }
 
 $sLimit = "LIMIT $start, $limit";
@@ -78,7 +78,7 @@ $sql = 'SELECT * FROM personals';
 $resultPersonals = $connection->query($sql);
 $optionPersonal = '';
 foreach ($resultPersonals as $p) {
-	$optionPersonal .= '<option value="' . $p['id'] . '">' . $p['first_name'] . ' ' . $p['second_name'] . ' ' . $p['first_last_name'] . ' (' . $p['document'] . ')' . '</option>';
+  $optionPersonal .= '<option value="' . $p['id'] . '">' . $p['first_name'] . ' ' . $p['second_name'] . ' ' . $p['first_last_name'] . ' (' . $p['document'] . ')' . '</option>';
 }
 
 // get medicines. <option></option>
@@ -86,7 +86,7 @@ $sql = 'SELECT * FROM medicines';
 $resultMedicines = $connection->query($sql);
 $optionMedicine = '';
 foreach ($resultMedicines as $e) {
-	$optionMedicine .= '<option value="' . $e['id'] . '">' . $e['name'] . '</option>';
+  $optionMedicine .= '<option value="' . $e['id'] . '">' . $e['name'] . '</option>';
 }
 
 // get genders. <option></option>
@@ -94,7 +94,7 @@ $sql = 'SELECT * FROM genders';
 $resultGenders = $connection->query($sql);
 $optionGender = '';
 foreach ($resultGenders as $g) {
-	$optionGender .= '<option value="' . $g['id'] . '">' . $g['name'] . '</option>';
+  $optionGender .= '<option value="' . $g['id'] . '">' . $g['name'] . '</option>';
 }
 
 $output = [];
@@ -104,8 +104,8 @@ $output['data'] = '';
 $output['pagination'] = '';
 
 if ($result->rowCount() > 0) {
-	foreach ($result as $r) {
-		$output['data'] .= '
+  foreach ($result as $r) {
+    $output['data'] .= '
 		<tr>
 			<td>' . $r['document'] . '</td>
 			<td>' . $r['first_name'] . ' ' . $r['second_name'] . ' ' . $r['first_last_name'] . ' ' . $r['second_last_name'] . '</td>
@@ -360,9 +360,9 @@ if ($result->rowCount() > 0) {
 			</td>
 		</tr>
 		';
-	}
+  }
 } else {
-	$output['data'] .= '
+  $output['data'] .= '
 	<tr>
 		<td class="text-center" colspan="6">No hay resultados</td>
 	</tr>
@@ -370,31 +370,31 @@ if ($result->rowCount() > 0) {
 }
 
 if ($output['total_registers'] > 0) {
-	$total_pages = ceil($output['total_registers'] / $limit);
-	$output['pagination'] .= '<nav>';
-	$output['pagination'] .= '<ul class="pagination justify-content-end">';
+  $total_pages = ceil($output['total_registers'] / $limit);
+  $output['pagination'] .= '<nav>';
+  $output['pagination'] .= '<ul class="pagination justify-content-end">';
 
-	$first_number = 1;
+  $first_number = 1;
 
-	if (($page - 4) > 1) {
-		$first_number = $page - 4;
-	}
+  if (($page - 4) > 1) {
+    $first_number = $page - 4;
+  }
 
-	$last_number = $first_number + 9;
-	if ($last_number > $total_pages) {
-		$last_number = $total_pages;
-	}
+  $last_number = $first_number + 9;
+  if ($last_number > $total_pages) {
+    $last_number = $total_pages;
+  }
 
-	for ($i = $first_number; $i <= $last_number; $i++) {
-		if ($page == $i) {
-			$output['pagination'] .= '<li class="page-item active"><button class="page-link">' . $i . '</button></li>';
-		} else {
-			$output['pagination'] .= '<li class="page-item"><button class="page-link" onclick="getData(' . $i . ')">' . $i . '</button></li>';
-		}
-	}
+  for ($i = $first_number; $i <= $last_number; $i++) {
+    if ($page == $i) {
+      $output['pagination'] .= '<li class="page-item active"><button class="page-link">' . $i . '</button></li>';
+    } else {
+      $output['pagination'] .= '<li class="page-item"><button class="page-link" onclick="getData(' . $i . ')">' . $i . '</button></li>';
+    }
+  }
 
-	$output['pagination'] .= '</ul>';
-	$output['pagination'] .= '</nav>';
+  $output['pagination'] .= '</ul>';
+  $output['pagination'] .= '</nav>';
 }
 
 echo json_encode($output, JSON_UNESCAPED_UNICODE);
